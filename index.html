@@ -56,12 +56,7 @@ table{max-width:100%}
 html,body{overflow-x:hidden;max-width:100%}
 li,a{overflow-wrap:anywhere} p,td,th{overflow-wrap:break-word;word-break:keep-all}
 figure{margin:16px 0}figure img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
-figure img{cursor:zoom-in}
-#lightbox{max-width:min(96vw,1600px);width:auto;padding:12px}
-#lightbox-viewport{overflow:hidden;touch-action:none;max-height:78vh;display:flex;align-items:center;justify-content:center}
-#lightbox img{max-width:100%;max-height:78vh;display:block;margin:0 auto;transform-origin:center center;user-select:none;-webkit-user-drag:none}
-#lightbox figcaption{text-align:center}
-#lightbox-close{display:block;margin:10px auto 0}
+figure a{display:block}figure img{cursor:zoom-in}
 </style>
 </head>
 <body>
@@ -315,7 +310,7 @@ figure img{cursor:zoom-in}
 <li>256x192 입력 4배, 장당 2.6~3.9초. standard-4x가 high-fidelity-4x보다 자연스러움.</li>
 <li>머리카락 소용돌이 인공 무늬 발생. high-fidelity는 어두운 배경에 없던 세로선이 생기는 사례.</li>
 </ul>
-<figure><img src="images/compare1.jpg" alt="원본, 저해상도, Upscayl standard, high-fidelity 비교" loading="lazy"><figcaption>왼쪽부터 저해상도 입력, 원본, standard-4x, high-fidelity-4x</figcaption></figure>
+<figure><a href="images/compare1.jpg" target="_blank" rel="noopener" aria-label="원본 이미지 새 창에서 열기: 원본, 저해상도, Upscayl standard, high-fidelity 비교"><img src="images/compare1.jpg" alt="원본, 저해상도, Upscayl standard, high-fidelity 비교" loading="lazy"></a><figcaption>왼쪽부터 저해상도 입력, 원본, standard-4x, high-fidelity-4x</figcaption></figure>
 
 <h2 id="res-exp2">실험 2 — DiffBIR v2.1</h2>
 <ul>
@@ -325,15 +320,15 @@ figure img{cursor:zoom-in}
 <li>심한 열화(128px 입력, 8배)에서는 얼굴 윤곽과 손가락 형태를 훨씬 그럴듯하게 복원. Upscayl은 같은 조건에서 형태가 뭉개짐. 단, 합성된 디테일이므로 사실 복원이 아니라 재구성.</li>
 <li>글자 화면은 두 도구 모두 한글·영문·숫자 왜곡 없이 복원.</li>
 </ul>
-<figure><img src="images/compare-severe1.jpg" alt="심한 열화 비교" loading="lazy"><figcaption>심한 열화 8배: 원본, Upscayl standard, DiffBIR v2.1</figcaption></figure>
-<figure><img src="images/compare-text.jpg" alt="글자 화면 비교" loading="lazy"><figcaption>글자 화면 4배: 원본, Upscayl standard, DiffBIR v2.1</figcaption></figure>
+<figure><a href="images/compare-severe1.jpg" target="_blank" rel="noopener" aria-label="원본 이미지 새 창에서 열기: 심한 열화 비교"><img src="images/compare-severe1.jpg" alt="심한 열화 비교" loading="lazy"></a><figcaption>심한 열화 8배: 원본, Upscayl standard, DiffBIR v2.1</figcaption></figure>
+<figure><a href="images/compare-text.jpg" target="_blank" rel="noopener" aria-label="원본 이미지 새 창에서 열기: 글자 화면 비교"><img src="images/compare-text.jpg" alt="글자 화면 비교" loading="lazy"></a><figcaption>글자 화면 4배: 원본, Upscayl standard, DiffBIR v2.1</figcaption></figure>
 
 <h2 id="res-exp3">실험 3 — GFPGAN v1.4</h2>
 <ul>
 <li>얼굴 사진 256px 입력 4배, 가중치 다운로드 포함 23초. 의존성 호환 패치 1곳 필요.</li>
 <li>Upscayl보다 얼굴이 선명하고 정체성 유지. 선글라스 반사 색이 바뀌는 등 세부 합성 있음.</li>
 </ul>
-<figure><img src="images/compare-face.jpg" alt="얼굴 복원 비교" loading="lazy"><figcaption>저해상도 입력, 원본, Upscayl standard, GFPGAN v1.4</figcaption></figure>
+<figure><a href="images/compare-face.jpg" target="_blank" rel="noopener" aria-label="원본 이미지 새 창에서 열기: 얼굴 복원 비교"><img src="images/compare-face.jpg" alt="얼굴 복원 비교" loading="lazy"></a><figcaption>저해상도 입력, 원본, Upscayl standard, GFPGAN v1.4</figcaption></figure>
 
 <h2 id="res-exp4">실험 4 — Video2X v6.4.0</h2>
 <ul>
@@ -341,7 +336,7 @@ figure img{cursor:zoom-in}
 <li>전체 14초, 초당 약 26프레임. 프레임 장면이 원본 720p에 가깝게 선명해짐.</li>
 <li>종료 시점에 프로그램이 비정상 종료했으나 결과 파일은 정상 생성됨.</li>
 </ul>
-<figure><img src="images/compare-video.jpg" alt="영상 프레임 비교" loading="lazy"><figcaption>저해상도 입력, Video2X 2배, 원본 720p (같은 시점 프레임)</figcaption></figure>
+<figure><a href="images/compare-video.jpg" target="_blank" rel="noopener" aria-label="원본 이미지 새 창에서 열기: 영상 프레임 비교"><img src="images/compare-video.jpg" alt="영상 프레임 비교" loading="lazy"></a><figcaption>저해상도 입력, Video2X 2배, 원본 720p (같은 시점 프레임)</figcaption></figure>
 
 <h2 id="res-exp5">실험 5 — SeedVR2-3B</h2>
 <ul>
@@ -382,11 +377,6 @@ figure img{cursor:zoom-in}
 <p class="note">판정은 공식 수치와 추정치를 근거로 한 안내이며, 실제 가능 여부는 입력 해상도와 설정에 따라 달라집니다.</p>
 </dialog>
 <div id="tooltip" role="tooltip"></div>
-<dialog id="lightbox" aria-label="이미지 크게 보기">
-<div id="lightbox-viewport"><img id="lightbox-img" alt=""></div>
-<figcaption id="lightbox-cap"></figcaption>
-<button class="btn" id="lightbox-close" type="button">닫기</button>
-</dialog>
 
 <script>
 const TERMS={
@@ -460,61 +450,6 @@ tocResItems.forEach(([id,label])=>{
 const obsRes=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#toc-res a').forEach(a=>a.classList.toggle('active',a.dataset.target===e.target.id));}})},{rootMargin:'-20% 0px -70% 0px'});
 tocResItems.forEach(([id])=>{const el=document.getElementById(id);if(el)obsRes.observe(el);});
 
-// 이미지 크게 보기
-const lightbox=document.getElementById('lightbox');
-document.querySelectorAll('#panel-results figure img').forEach(img=>{
-  img.setAttribute('tabindex','0');
-  img.setAttribute('role','button');
-  img.setAttribute('aria-label','이미지 크게 보기: '+img.alt);
-  const open=()=>{
-    document.getElementById('lightbox-img').src=img.src;
-    document.getElementById('lightbox-img').alt=img.alt;
-    resetZoom();
-    const cap=img.closest('figure')?.querySelector('figcaption');
-    document.getElementById('lightbox-cap').textContent=cap?cap.textContent:'';
-    lightbox.showModal();
-  };
-  img.addEventListener('click',open);
-  img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
-});
-document.getElementById('lightbox-close').addEventListener('click',()=>lightbox.close());
-lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close();});
-
-// 라이트박스 확대·이동 (핀치, 끌기, 두 번 누르기)
-const lbImg=document.getElementById('lightbox-img');
-const lbView=document.getElementById('lightbox-viewport');
-let zScale=1,zX=0,zY=0;
-function applyZoom(){lbImg.style.transform=`translate(${zX}px,${zY}px) scale(${zScale})`;}
-function resetZoom(){zScale=1;zX=0;zY=0;applyZoom();}
-const pointers=new Map();let pinchDist=0,lastTap=0;
-lbView.addEventListener('pointerdown',e=>{
-  lbView.setPointerCapture(e.pointerId);
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pointers.size===2){const [a,b]=[...pointers.values()];pinchDist=Math.hypot(a.x-b.x,a.y-b.y);}
-  const now=Date.now();
-  if(pointers.size===1&&now-lastTap<300){
-    if(zScale>1){resetZoom();}
-    else{zScale=2.5;const r=lbView.getBoundingClientRect();zX=(r.left+r.width/2-e.clientX)*1.5;zY=(r.top+r.height/2-e.clientY)*1.5;applyZoom();}
-  }
-  lastTap=now;
-});
-lbView.addEventListener('pointermove',e=>{
-  if(!pointers.has(e.pointerId))return;
-  const prev=pointers.get(e.pointerId);
-  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(pointers.size===2){
-    const [a,b]=[...pointers.values()];
-    const d=Math.hypot(a.x-b.x,a.y-b.y);
-    if(pinchDist>0){zScale=Math.min(5,Math.max(1,zScale*d/pinchDist));if(zScale===1){zX=0;zY=0;}}
-    pinchDist=d;applyZoom();
-  }else if(pointers.size===1&&zScale>1){
-    zX+=e.clientX-prev.x;zY+=e.clientY-prev.y;applyZoom();
-  }
-});
-const endPointer=e=>{pointers.delete(e.pointerId);pinchDist=0;};
-lbView.addEventListener('pointerup',endPointer);
-lbView.addEventListener('pointercancel',endPointer);
-lbView.addEventListener('wheel',e=>{e.preventDefault();zScale=Math.min(5,Math.max(1,zScale*(e.deltaY<0?1.15:0.87)));if(zScale===1){zX=0;zY=0;}applyZoom();},{passive:false});
 // 용어 툴팁: 본문 텍스트 노드 감싸기
 const termNames=Object.keys(TERMS).sort((a,b)=>b.length-a.length);
 function wrapTerms(root){
