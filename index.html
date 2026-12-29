@@ -43,7 +43,7 @@ dialog h2{margin-top:0} .field{margin:14px 0} .field label{display:block;font-we
 .field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem;min-height:44px}
 #spec-result{margin-top:18px} #spec-result li{margin:.5em 0}
 .note{color:var(--muted);font-size:.92rem}
-@media(max-width:760px){.layout{grid-template-columns:1fr}nav.toc{display:none}details.toc-mobile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px}details.toc-mobile a{display:block;color:var(--muted);text-decoration:none;padding:8px 0;min-height:40px}}
+@media(max-width:760px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}th,td{min-width:110px}.layout{grid-template-columns:1fr}nav.toc{display:none}details.toc-mobile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px}details.toc-mobile a{display:block;color:var(--muted);text-decoration:none;padding:8px 0;min-height:40px}}
 </style>
 </head>
 <body>
@@ -57,9 +57,13 @@ dialog h2{margin-top:0} .field{margin:14px 0} .field label{display:block;font-we
 </header>
 <main>
 <div id="panel-research" role="tabpanel" aria-labelledby="tab-research">
-<h2>한 줄 결론</h2>
+<details class="toc-mobile"><summary>목차</summary><div id="toc-r-mobile"></div></details>
+<div class="layout">
+<nav class="toc" id="toc-r" aria-label="리서치 목차"></nav>
+<div>
+<h2 id="r-conclusion">한 줄 결론</h2>
 <p>충실도가 중요하면 Real-ESRGAN·SwinIR·HAT 계열, 심한 열화에서 질감까지 복원하려면 DiffBIR(사진)와 SeedVR2·FlashVSR(영상), 손을 대지 않고 결과만 필요하면 Topaz·Magnific 계열 상용 도구가 공통 결론입니다. SUPIR과 CodeFormer는 품질과 별개로 상업 사용 제한 때문에 기본 후보에서 제외합니다.</p>
-<h2>용도별 추천</h2>
+<h2 id="r-use">용도별 추천</h2>
 <table>
 <tr><th>상황</th><th>1순위</th><th>비고</th></tr>
 <tr><td>실사 사진, 가벼운 저해상도·압축 손상</td><td>Real-ESRGAN, SwinIR·HAT</td><td>원본 보존성 높고 가벼움. 진입용 GUI는 Upscayl</td></tr>
@@ -70,23 +74,81 @@ dialog h2{margin-top:0} .field{margin:14px 0} .field label{display:block;font-we
 <tr><td>영상, 짧은 클립 품질 우선</td><td>SeedVR2 3B/7B</td><td>과선명 주의</td></tr>
 <tr><td>영상, 긴 영상·속도</td><td>FlashVSR 계열, Topaz Video</td><td>FlashVSR 소비자 GPU 속도는 논문 수치와 다름</td></tr>
 </table>
-<h2>라이선스 안전선</h2>
+<h2 id="r-license">라이선스 안전선</h2>
 <ul>
 <li>상업 사용 가능: Real-ESRGAN(BSD-3-Clause), DiffBIR·SeeSR·GFPGAN·SwinIR·HAT·SeedVR2·FlashVSR(Apache-2.0), Practical-RIFE(MIT)</li>
 <li>상업 사용 제한: SUPIR(비상업 전용 선언), CodeFormer·StableSR(NTU S-Lab License 1.0)</li>
 <li>앱과 모델 라이선스는 별개입니다. 무료 앱 안에 비상업 모델이 섞인 경우가 있습니다.</li>
 </ul>
-<h2>속도와 VRAM의 현실</h2>
+<h2 id="r-speed">속도와 VRAM의 현실</h2>
 <p>FlashVSR 논문의 A100 약 17FPS는 소비자용 GPU 실측에서 재현되지 않았습니다. 생성형 영상 모델은 1080p 기준 초당 1프레임에 못 미치는 실측이 많았고, Topaz 같은 상용 도구가 훨씬 빨랐습니다. VRAM 수치는 해상도·프레임 길이·양자화 설정에 따라 크게 달라지므로 논문의 피크 VRAM을 최소 사양으로 읽으면 안 됩니다.</p>
-<h2>평가 기준</h2>
+<h2 id="r-criteria">평가 기준</h2>
 <p>PSNR·SSIM은 픽셀 왜곡 지표라 생성형 복원의 체감 품질과 어긋날 수 있고, LPIPS 같은 지각 지표도 환각 디테일을 걸러내지 못합니다. 단일 자동 지표로 우열을 확정하지 말고 블라인드 A/B 비교와 원본 대조를 병행합니다.</p>
-<h2>갈린 점과 확인 불가</h2>
+<h2 id="r-open">갈린 점과 확인 불가</h2>
 <ul>
 <li>상용 서비스 가격은 통화·플랜 표기가 달라 확정값으로 쓰지 않았습니다. 결제 전 공식 페이지 재확인이 필요합니다.</li>
 <li>프레임 보간과 업스케일링의 순서는 보편적 우열이 확인되지 않았습니다.</li>
 <li>일부 모델의 정확한 최소 VRAM과 소비자 GPU 속도는 공식 수치가 없습니다.</li>
 </ul>
-<h2>출처</h2>
+
+<h2 id="r-family">계열 구분</h2>
+<p>업스케일링 모델은 크게 세 계열로 나뉩니다.</p>
+<ul>
+<li><strong>GAN 기반</strong>: 합성 열화 데이터로 학습해 실세계 저화질·압축 손상에 강하고 빠릅니다. 대표 모델은 Real-ESRGAN입니다. 미세 질감 생성력은 확산 계열보다 약합니다.</li>
+<li><strong>트랜스포머 기반</strong>: 원본 보존(충실도) 중심입니다. SwinIR이 베이스라인이고 HAT이 확장했습니다.</li>
+<li><strong>확산 기반 복원</strong>: 대형 확산 모델의 사전지식으로 심한 열화에서도 질감을 다시 만듭니다. SUPIR, DiffBIR, SeeSR, StableSR이 대표적이며 환각 디테일 위험이 있습니다.</li>
+</ul>
+<p>영상에서는 시간축 처리가 더해집니다. 프레임을 독립적으로 처리하면 깜빡임이 생기므로 BasicVSR++ 같은 전파 방식, SeedVR2·FlashVSR 같은 한 단계 확산 영상 복원이 시간 일관성을 모델 안에 넣습니다.</p>
+
+<h2 id="r-photo">사진 모델</h2>
+<table>
+<tr><th>모델</th><th>계열</th><th>라이선스</th><th>비고</th></tr>
+<tr><td>Real-ESRGAN</td><td>GAN</td><td>BSD-3-Clause</td><td>NCNN Vulkan 포터블 실행 파일로 CUDA 없이 실행. 애니 전용 가중치 별도</td></tr>
+<tr><td>SwinIR</td><td>트랜스포머</td><td>Apache-2.0</td><td>초해상도·디노이징·JPEG 아티팩트 제거</td></tr>
+<tr><td>HAT</td><td>트랜스포머</td><td>Apache-2.0</td><td>충실도 우선·체감 품질 우선 체크포인트 제공</td></tr>
+<tr><td>DiffBIR v2.1</td><td>확산</td><td>Apache-2.0</td><td>2단계 블라인드 복원. 타일 추론으로 8GB급 VRAM 구동 보고</td></tr>
+<tr><td>SeeSR</td><td>확산</td><td>Apache-2.0</td><td>의미 인식 실세계 초해상도. 최소 VRAM 공식 수치 없음</td></tr>
+<tr><td>SUPIR</td><td>확산</td><td>비상업 전용 선언</td><td>SDXL+LLaVA 기반. 메모리 요구 큼</td></tr>
+<tr><td>StableSR</td><td>확산</td><td>NTU S-Lab License 1.0</td><td>상업 사용 제한</td></tr>
+<tr><td>GFPGAN</td><td>얼굴 복원</td><td>Apache-2.0</td><td>v1.3 자연스러움, v1.4 디테일·정체성</td></tr>
+<tr><td>CodeFormer</td><td>얼굴 복원</td><td>NTU S-Lab License 1.0</td><td>충실도 가중치 조절. 상업 사용 제한</td></tr>
+<tr><td>Bringing Old Photos Back to Life</td><td>옛 사진 복원</td><td>MIT</td><td>긁힘·열화가 심한 옛 사진 전용</td></tr>
+</table>
+
+<h2 id="r-video">영상 모델</h2>
+<table>
+<tr><th>모델</th><th>성격</th><th>라이선스</th><th>비고</th></tr>
+<tr><td>SeedVR2 3B/7B</td><td>한 단계 확산 영상 복원</td><td>Apache-2.0</td><td>ComfyUI 지원, 양자화 배포. 과선명 주의</td></tr>
+<tr><td>FlashVSR / FlashVSR+</td><td>한 단계 스트리밍 확산</td><td>Apache-2.0</td><td>소비자용 GPU 속도는 논문 수치와 다름</td></tr>
+<tr><td>DOVE</td><td>한 단계 확산</td><td>Apache-2.0</td><td>CogVideoX 기반</td></tr>
+<tr><td>STAR</td><td>영상 생성 사전지식 활용</td><td>가중치별 상이</td><td>기반 가중치에 따라 조건이 갈림</td></tr>
+<tr><td>BasicVSR++</td><td>시간축 전파</td><td>배포 가중치 조건 확인 불가</td><td>비확산 기준선</td></tr>
+<tr><td>Practical-RIFE</td><td>프레임 보간</td><td>MIT</td><td>해상도가 아니라 프레임 수를 늘림</td></tr>
+</table>
+<p>프레임 보간과 업스케일링의 순서는 보편적 우열이 확인되지 않았습니다. 긴 영상은 청크 분할이 기본이며 겹침 처리가 없으면 경계에서 색·밝기가 튈 수 있습니다.</p>
+
+<h2 id="r-tools">실사용 도구</h2>
+<ul>
+<li><strong>Upscayl</strong>: Real-ESRGAN 계열 NCNN 모델을 Vulkan으로 실행하는 무료 데스크톱 GUI. 번들 모델 중 일부는 비상업 표시입니다.</li>
+<li><strong>chaiNNer</strong>: 노드 연결 방식 이미지 처리 GUI. GPL-3.0입니다.</li>
+<li><strong>OpenModelDB</strong>: 커뮤니티 학습 모델 600개 이상의 데이터베이스. 모델마다 라이선스를 기록합니다.</li>
+<li><strong>Video2X</strong>: 업스케일링과 RIFE 보간을 묶은 오픈소스 영상 프레임워크. AGPL-3.0입니다.</li>
+</ul>
+
+<h2 id="r-commercial">상용 도구·서비스</h2>
+<p>Topaz Photo·Video, Magnific, Krea 같은 상용 도구는 노이즈 제거·샤프닝·안정화까지 한 흐름으로 처리하는 편의성을 제공합니다. 대신 구독·크레딧 비용이 들고, 클라우드 처리 시 원본 업로드 조건이 서비스마다 다릅니다. 가격은 지역·프로모션에 따라 달라집니다.</p>
+
+<h2 id="r-eval">평가 방법</h2>
+<ul>
+<li>PSNR·SSIM은 픽셀 왜곡 지표입니다. 생성형 복원이 질감을 합성하면 선명해도 점수가 떨어지는 지각-왜곡 상충이 있습니다.</li>
+<li>LPIPS·DISTS 같은 지각 지표는 체감 유사도와 더 잘 맞지만 환각 디테일을 걸러내지 못합니다.</li>
+<li>단일 자동 지표만으로는 우열을 확정하기 어려워 블라인드 A/B 비교와 원본 대조가 함께 쓰입니다.</li>
+</ul>
+
+<h2 id="r-safety">모델 파일 안전</h2>
+<p>PyTorch 가중치 파일은 pickle 형식인 경우가 많고, pickle은 불러오는 순간 코드가 실행될 수 있습니다. safetensors 형식은 이 위험이 없습니다. 가짜 포크 저장소가 검색 결과에 섞이는 사례가 있어 파일 출처와 해시 대조가 무결성 확인 수단으로 쓰입니다.</p>
+
+<h2 id="r-sources">출처</h2>
 <p class="note">2026-12-29 기준 공식 논문·공식 저장소·공식 페이지입니다.</p>
 <ul>
 <li>Real-ESRGAN — <a href="https://github.com/xinntao/Real-ESRGAN">github.com/xinntao/Real-ESRGAN</a></li>
@@ -111,6 +173,8 @@ dialog h2{margin-top:0} .field{margin:14px 0} .field label{display:block;font-we
 <li>Video2X — <a href="https://github.com/k4yt3x/video2x">github.com/k4yt3x/video2x</a></li>
 <li>LPIPS 논문 — <a href="https://arxiv.org/abs/1801.03924">arxiv.org/abs/1801.03924</a></li>
 </ul>
+</div>
+</div>
 </div>
 
 <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
@@ -281,6 +345,15 @@ tocItems.forEach(([id,label])=>{
 });
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('active',a.dataset.target===e.target.id));}})},{rootMargin:'-20% 0px -70% 0px'});
 tocItems.forEach(([id])=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+
+const tocRItems=[['r-conclusion','한 줄 결론'],['r-use','용도별 추천'],['r-license','라이선스 안전선'],['r-speed','속도와 VRAM의 현실'],['r-criteria','평가 기준'],['r-open','갈린 점과 확인 불가'],['r-family','계열 구분'],['r-photo','사진 모델'],['r-video','영상 모델'],['r-tools','실사용 도구'],['r-commercial','상용 도구·서비스'],['r-eval','평가 방법'],['r-safety','모델 파일 안전'],['r-sources','출처']];
+const tocR=document.getElementById('toc-r'), tocRM=document.getElementById('toc-r-mobile');
+tocRItems.forEach(([id,label])=>{
+  const a=document.createElement('a');a.href='#'+id;a.textContent=label;a.dataset.target=id;tocR.appendChild(a);
+  const b=document.createElement('a');b.href='#'+id;b.textContent=label;tocRM.appendChild(b);
+});
+const obsR=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#toc-r a').forEach(a=>a.classList.toggle('active',a.dataset.target===e.target.id));}})},{rootMargin:'-20% 0px -70% 0px'});
+tocRItems.forEach(([id])=>{const el=document.getElementById(id);if(el)obsR.observe(el);});
 // 용어 툴팁: 본문 텍스트 노드 감싸기
 const termNames=Object.keys(TERMS).sort((a,b)=>b.length-a.length);
 function wrapTerms(root){
