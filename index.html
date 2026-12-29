@@ -61,7 +61,7 @@ a{color:var(--accent)}
 </header>
 <main>
 <div id="panel-research" role="tabpanel" aria-labelledby="tab-research">
-<details class="toc-mobile" open><summary>목차</summary><div id="toc-r-mobile"></div></details>
+<details class="toc-mobile"><summary>목차</summary><div id="toc-r-mobile"></div></details>
 <div class="layout">
 <nav class="toc" id="toc-r" aria-label="리서치 목차"></nav>
 <div>
@@ -184,7 +184,7 @@ a{color:var(--accent)}
 <div id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
 <p><button class="btn" id="open-spec" type="button">내 사양으로 가능 실험 확인</button></p>
 <p class="note">각 실험은 시작 전에 시스템 요구사항을 확인하고, 충족하지 못하면 건너뛰거나 설정을 낮춰 진행합니다. 입력한 사양은 브라우저에만 남고 어디로도 전송되지 않습니다.</p>
-<details class="toc-mobile" open><summary>목차</summary><div id="toc-mobile-links"></div></details>
+<details class="toc-mobile"><summary>목차</summary><div id="toc-mobile-links"></div></details>
 <div class="layout">
 <nav class="toc" id="toc" aria-label="목차"></nav>
 <div id="plan-body">
@@ -385,17 +385,28 @@ function wrapTerms(root){
 }
 wrapTerms(document.querySelector('main'));
 const tip=document.getElementById('tooltip');
-function showTip(el){
+let showTip=function(el){
   tip.textContent=TERMS[el.dataset.term];tip.style.display='block';
   const r=el.getBoundingClientRect();
   tip.style.left=Math.min(r.left,innerWidth-316)+'px';
   tip.style.top=(r.bottom+8)+'px';
   if(r.bottom+140>innerHeight)tip.style.top=(r.top-tip.offsetHeight-8)+'px';
 }
-function hideTip(){tip.style.display='none';}
-document.addEventListener('mouseover',e=>{const t=e.target.closest('.term');if(t)showTip(t);});
-document.addEventListener('mouseout',e=>{if(e.target.closest('.term'))hideTip();});
-document.addEventListener('click',e=>{const t=e.target.closest('.term');if(t){tip.style.display==='block'?hideTip():showTip(t);}else hideTip();});
+let hideTip=function(){tip.style.display='none';};
+const hoverable=matchMedia('(hover:hover)').matches;
+let tipFor=null;
+const _show=showTip,_hide=hideTip;
+showTip=el=>{tipFor=el;_show(el);};
+hideTip=()=>{tipFor=null;_hide();};
+if(hoverable){
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('.term');if(t)showTip(t);});
+  document.addEventListener('mouseout',e=>{if(e.target.closest('.term'))hideTip();});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.term');
+  if(t){ if(tipFor===t&&tip.style.display==='block') hideTip(); else showTip(t); }
+  else hideTip();
+});
 document.addEventListener('focusin',e=>{const t=e.target.closest('.term');if(t)showTip(t);});
 document.addEventListener('focusout',hideTip);
 // 사양 확인 모달
