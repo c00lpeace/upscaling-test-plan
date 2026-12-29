@@ -419,8 +419,10 @@ document.addEventListener('click',e=>{
   if(t){ if(tipFor===t&&tip.style.display==='block') hideTip(); else showTip(t); }
   else hideTip();
 });
-document.addEventListener('focusin',e=>{const t=e.target.closest('.term');if(t)showTip(t);});
-document.addEventListener('focusout',hideTip);
+if(matchMedia('(hover:hover)').matches){
+  document.addEventListener('focusin',e=>{const t=e.target.closest('.term');if(t)showTip(t);});
+  document.addEventListener('focusout',hideTip);
+}
 // 사양 확인 모달
 const dlg=document.getElementById('spec-dialog');
 document.getElementById('open-spec').addEventListener('click',()=>dlg.showModal());
