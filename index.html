@@ -54,7 +54,7 @@ html{-webkit-text-size-adjust:100%} body{overflow-x:hidden}
 table{max-width:100%}
 
 html,body{overflow-x:hidden;max-width:100%}
-li,a,p,td,th{overflow-wrap:anywhere}
+li,a{overflow-wrap:anywhere} p,td,th{overflow-wrap:break-word;word-break:keep-all}
 </style>
 </head>
 <body>
@@ -378,7 +378,12 @@ function wrapTerms(root){
     let text=node.nodeValue, frag=null, rest=text;
     const build=()=>{
       for(const name of termNames){
-        const i=rest.indexOf(name);
+        let i=rest.indexOf(name);
+        while(i>=0 && /^[A-Za-z]/.test(name)){
+          const before=rest[i-1]||'', after=rest[i+name.length]||'';
+          if(!/[A-Za-z0-9-]/.test(before) && !/[A-Za-z0-9]/.test(after)) break;
+          i=rest.indexOf(name,i+1);
+        }
         if(i>=0){
           frag=frag||document.createDocumentFragment();
           if(i>0)frag.appendChild(document.createTextNode(rest.slice(0,i)));
